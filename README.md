@@ -1,16 +1,22 @@
 # 🧺 LaundryBot
 
-[![](https://img.shields.io/badge/Language-python-blue?style=for-the-badge)](https://www.python.org/) [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-LaundryBot is a Telegram bot that allows users to **manage laundry bookings** easily.
+LaundryBot is a Telegram bot that lets students in a dormitory **book and manage laundry machines** through a guided conversation, replacing manual paper/message-based booking with an automated, persistent system.
 
-I created this bot because in the student dormitory where I live in Trento, there is **no system to manage laundry reservations**. Every time someone wanted to book a washing machine or dryer, we had to manually write down who was using which machine.
+## Table of Contents
 
-So I built this bot to **make the process simpler and automated**, allowing residents to book machines directly via Telegram.
+- [Before & After](#before--after)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Configuration / Environment](#configuration--environment)
+- [Contributing](#contributing)
+- [License](#license)
 
----
-
-<h2 align="center"> 📸 Before & After </h2>
+## Before & After
 
 <table align="center">
   <tr>
@@ -24,71 +30,70 @@ So I built this bot to **make the process simpler and automated**, allowing resi
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <img src="images/before.png" width="300">
-    </td>
-    <td align="center">
-      <img src="images/after.png" width="300">
-    </td>
+    <td align="center"><img src="images/before.png" width="300"></td>
+    <td align="center"><img src="images/after.png" width="300"></td>
   </tr>
 </table>
 
----
+## Features
 
-## 🚀 Features
+- Guided, conversational booking flow: choose machine type (washer/dryer) → choose a specific available machine → set duration in minutes
+- Tracks 5 washing machines (`A`–`E`) and 4 dryers (`1`–`4`), only offering machines that aren't currently booked
+- `/view` command shows all active bookings with live remaining time
+- `/free` command to manually release a machine before its timer expires
+- Automatic release: each booking schedules its own background task that frees the machine when time is up
+- Bookings persist to a local JSON file (`data/bookings.json`) and survive bot restarts — expired bookings are discarded on load
+- Runs via long polling — no server, open ports, or webhook hosting required for local testing
 
-- ✅ `Book` a washing machine or dryer through a guided conversation
-- 📋 `View` all active bookings with remaining time
-- 🗑️ `Free` a machine manually before the timer expires
-- ⏱️ `Auto-release` machines automatically when the booking expires
-- 💾 `Persist` bookings to a local JSON file (survives restarts)
+## Tech Stack
 
----
+- **Language:** Python 3.10+
+- **Framework:** [`python-telegram-bot`](https://github.com/python-telegram-bot/python-telegram-bot) `>=22.0` (async, PTB v20+ `ConversationHandler`-based API)
+- **Storage:** local JSON file (no database)
+- **Optional:** `Flask` is listed in `requirements.txt` for potential webhook/web-dashboard integration, but the current implementation runs exclusively via long polling and does not instantiate a Flask app
 
-## 🛠️ Technologies
+> `config.example.py` also defines an `ADMIN_CHAT_ID` placeholder for future admin features; it is not currently read anywhere in `app.py`. Likewise, `data/users.json` exists in the repository but isn't referenced by the current codebase — both may be reserved for planned functionality.
 
-- `Python 3.10+`
-- `python-telegram-bot 21.x` (async, PTB v20+ API)
-- `Flask` (optional — for webhook or web dashboard integration)
-- `JSON` for local data storage
+## Getting Started
 
----
+### Prerequisites
 
-## ⚙️ Installation
+- Python 3.x (a recent 3.9+ version is recommended for compatibility with PTB's async API)
+- A Telegram account and a bot token from [@BotFather](https://t.me/BotFather)
 
-### 1️⃣ Clone the repository
+### Installation
 
-```
+**1. Clone the repository**
+
+```bash
 git clone https://github.com/mirconegri/LaundryBot.git
 cd LaundryBot
 ```
 
-### 2️⃣ Create a virtual environment
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
-
 - **Windows:** `venv\Scripts\activate`
 - **macOS / Linux:** `source venv/bin/activate`
 
-### 3️⃣ Install dependencies
+**3. Install dependencies**
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Create your bot on Telegram
+**4. Create your bot on Telegram**
 
 1. Open Telegram and search for `@BotFather`
 2. Send `/newbot` and follow the instructions
 3. Copy the token you receive (e.g. `7312456789:AAF...`)
 
-### 5️⃣ Configure the bot
+**5. Configure the bot**
 
-```
+```bash
 cp config.example.py config.py      # macOS / Linux
 copy config.example.py config.py    # Windows
 ```
@@ -99,20 +104,15 @@ Open `config.py` and paste your token:
 BOT_TOKEN = "your_token_here"
 ```
 
-### 6️⃣ Run the bot
+**6. Run the bot**
 
-```
+```bash
 python app.py
 ```
 
-You should see `🤖 LaundryBot is running...` in the terminal.  
-Open Telegram, search for your bot by name, and start with `/start`.
+You should see `🤖 LaundryBot is running...` in the terminal. Open Telegram, search for your bot, and start with `/start`.
 
-> The bot uses **long polling** — no server, open ports, or external hosting needed for local testing. It works as long as the terminal is open.
-
----
-
-## 🧾 Commands
+## Usage
 
 | Command | Description |
 |---------|-------------|
@@ -122,39 +122,43 @@ Open Telegram, search for your bot by name, and start with `/start`.
 | `/cancel` | Cancel the current operation (during a conversation) |
 | `/help` | Show the list of available commands |
 
----
-
-## 📁 Project Structure
+**Example booking flow:**
 
 ```
-LaundryBot/
-├── app.py              # Main bot logic
-├── config.py           # Your bot token (not committed)
-├── config.example.py   # Template for config.py
-├── requirements.txt    # Python dependencies
-├── data/
-│   └── bookings.json   # Active bookings (auto-generated, not committed)
-└── images/
-    ├── before.png
-    └── after.png
+/start
+> 🫧 Lavatrice   🌀 Asciugatrice
+[user selects Lavatrice]
+> Quale lavatrice vuoi prenotare?  A  B  C  D  E
+[user selects A]
+> ⏱ Per quanti minuti la userai?
+[user enters 40]
+✅ A prenotata da [user] per 40 minuti.
 ```
 
----
+## Configuration / Environment
 
-## 👤 Author & Connect
+Configuration is provided via a local `config.py` file (not committed — copy it from `config.example.py`):
 
-**Mirco Negri** — *Computer Science Student @ UniTrento*
+| Variable | Description | Required |
+|---|---|---|
+| `BOT_TOKEN` | Telegram bot token obtained from `@BotFather` | Yes |
+| `ADMIN_CHAT_ID` | Telegram user ID (from `@userinfobot`), intended for future admin features | No — present in the template but not currently used by any command |
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/mirco_negri_?igsh=MWtlbXY0a3R4NTJmNA==)
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/share/172rhaPCUK/)
+No `.env` file is used; `config.py` is excluded from version control via `.gitignore`.
 
----
+## Contributing
 
-## 📜 License
+Contributions are welcome! To propose a change:
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.  
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes with a clear message
+4. Open a Pull Request
+
+Found a bug or have a feature idea? Open an [Issue](https://github.com/mirconegri/LaundryBot/issues).
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
 © 2026 Mirco Negri

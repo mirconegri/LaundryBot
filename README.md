@@ -7,16 +7,19 @@ LaundryBot is a Telegram bot that lets students in a dormitory **book and manage
 
 ## Table of Contents
 
-- [Before & After](#before--after)
+- [Preview](#preview)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
-- [Configuration / Environment](#configuration--environment)
+- [Configuration and Environment](#configuration-and-environment)
 - [Contributing](#contributing)
 - [License](#license)
 
-## Before & After
+## Preview
+
+**Before and After**
 
 <table align="center">
   <tr>
@@ -53,6 +56,22 @@ LaundryBot is a Telegram bot that lets students in a dormitory **book and manage
 - **Optional:** `Flask` is listed in `requirements.txt` for potential webhook/web-dashboard integration, but the current implementation runs exclusively via long polling and does not instantiate a Flask app
 
 > `config.example.py` also defines an `ADMIN_CHAT_ID` placeholder for future admin features; it is not currently read anywhere in `app.py`. Likewise, `data/users.json` exists in the repository but isn't referenced by the current codebase — both may be reserved for planned functionality.
+
+## Project Structure
+
+```
+LaundryBot/
+├── app.py              # Main bot logic (conversation handlers, booking/release logic)
+├── config.py            # Your bot token (not committed)
+├── config.example.py   # Template for config.py
+├── requirements.txt    # Python dependencies
+├── data/
+│   ├── bookings.json   # Active bookings (auto-generated, not committed)
+│   └── users.json      # Present in repo but not currently used by app.py
+└── images/
+    ├── before.png
+    └── after.png
+```
 
 ## Getting Started
 
@@ -135,7 +154,7 @@ You should see `🤖 LaundryBot is running...` in the terminal. Open Telegram, s
 ✅ A prenotata da [user] per 40 minuti.
 ```
 
-## Configuration / Environment
+## Configuration and Environment
 
 Configuration is provided via a local `config.py` file (not committed — copy it from `config.example.py`):
 
@@ -157,8 +176,19 @@ Contributions are welcome! To propose a change:
 
 Found a bug or have a feature idea? Open an [Issue](https://github.com/mirconegri/LaundryBot/issues).
 
+### 👤 Author & Connect
+
+**Mirco Negri** — *Computer Science Student @ UniTrento*
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/mirco_negri_?igsh=MWtlbXY0a3R4NTJmNA==)
+[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/share/172rhaPCUK/)
+
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
+<br>
 © 2026 Mirco Negri

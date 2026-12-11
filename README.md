@@ -1,9 +1,9 @@
-# 🧺 LaundryBot
+# LaundryBot
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-> 🌐 **<a href="https://laundrybot.mirconegri.com" target="_blank">Visit the project website</a>**
+> **[Visit the project website](https://laundrybot.mirconegri.com)**
 
 A Telegram bot that lets students in a university dormitory book and manage laundry machines through a guided conversation — replacing a fragmented, message-based manual process with an automated, persistent, self-service system.
 
@@ -12,6 +12,7 @@ A Telegram bot that lets students in a university dormitory book and manage laun
 - [Preview](#preview)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
+- [Design Decisions](#design-decisions)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
@@ -41,7 +42,7 @@ A Telegram bot that lets students in a university dormitory book and manage laun
 
 ## Features
 
-- Guided conversational booking flow: choose machine type (washer/dryer) → select a specific available machine → set duration in minutes
+- Guided conversational booking flow: choose machine type (washer/dryer) — select a specific available machine — set duration in minutes
 - Manages 5 washing machines (`A`–`E`) and 4 dryers (`1`–`4`), only surfacing machines not currently in use
 - `/view` shows all active bookings with live remaining time
 - `/free` releases a machine manually before its timer expires
@@ -156,21 +157,9 @@ Example booking flow:
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes with a clear message
-4. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
-For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/LaundryBot/issues).
-
-### Author
-
-**Mirco Negri** — Computer Science @ UniTrento
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
+Maintained by **Mirco Negri** — Computer Science @ UniTrento.
 
 ## License
 

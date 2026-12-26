@@ -1,5 +1,5 @@
 # python-telegram-bot: Core library for the Telegram Bot API.
-# Version 21.x uses asyncio natively (PTB v20+).
+# Version 22.x, async API (PTB v20+ is asyncio-native). Requires Python 3.10+.
 python-telegram-bot>=22.0
 
 # Flask: Lightweight web framework.
